@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>毛巾操 Shorts 影片資料庫</title>
+<meta name="description" content="把 YouTube 上的毛巾操短影片依部位、類型、對象整理好，可搜尋、篩選、收藏，帶活動前快速找到合用的動作。">
+<link rel="stylesheet" href="app.css?v=3">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">YouTube Shorts 整理</p>
+    <h1>毛巾操影片資料庫</h1>
+    <p class="lede">一條毛巾就能動。<span id="total"></span> 支短影片依部位、類型與對象分好類，帶活動前快速找到合用的動作。</p>
+    <div class="searchbar">
+      <input id="q" type="search" placeholder="搜尋：五十肩、椅子、握力、頻道名稱…" autocomplete="off" aria-label="搜尋影片">
+      <button id="favOnly" class="toggle" type="button" aria-pressed="false">★ 只看收藏 <span id="favCount"></span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="filters" aria-label="篩選">
+    <div class="frow"><span class="flabel">部位</span><div class="chips" id="f-parts"></div></div>
+    <div class="frow"><span class="flabel">類型</span><div class="chips" id="f-kind"></div></div>
+    <div class="frow"><span class="flabel">對象</span><div class="chips" id="f-aud"></div></div>
+  </section>
+
+  <div class="status">
+    <span id="count" aria-live="polite"></span>
+    <span class="status-actions">
+      <button id="clear" class="link" type="button" hidden>清除篩選</button>
+      <button id="copyFav" class="link" type="button" hidden>複製收藏清單</button>
+    </span>
+  </div>
+
+  <div id="grid" class="grid"></div>
+  <p id="empty" class="empty" hidden>找不到符合的影片，換個關鍵字或清除篩選試試。</p>
+
+  <footer class="foot">
+    <p><strong>使用前請留意：</strong>分類與一句話說明是依影片標題與公開說明整理的，實際動作、強度請先自行看過再帶。有疼痛、術後或平衡不佳的長輩，請先由醫療專業人員評估。</p>
+    <p>影片皆嵌自 YouTube，版權屬原頻道所有；影片若被下架或關閉嵌入，請點「在 YouTube 開啟」。資料更新：<span id="updated"></span></p>
+  </footer>
+</main>
+
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="modal-box">
+    <button id="m-close" class="m-close" type="button" aria-label="關閉">×</button>
+    <div class="player"><div id="m-frame"></div></div>
+    <div class="m-info">
+      <div class="m-tags" id="m-tags"></div>
+      <h2 id="m-title"></h2>
+      <p class="m-note" id="m-note"></p>
+      <p class="m-channel">頻道：<a id="m-channel" target="_blank" rel="noopener"></a></p>
+      <div class="m-actions">
+        <button id="m-fav" class="btn" type="button"></button>
+        <a id="m-yt" class="btn primary" target="_blank" rel="noopener">在 YouTube 開啟</a>
+        <button id="m-copy" class="btn" type="button">複製連結</button>
+      </div>
+      <div class="m-nav">
+        <button id="m-prev" class="btn" type="button">← 上一支</button>
+        <span id="m-pos"></span>
+        <button id="m-next" class="btn" type="button">下一支 →</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="data.js?v=1"></script>
+<script src="app.js?v=3"></script>
+<script src="https://mattsue1003.github.io/oth-report-button/report.js" data-site="毛巾操影片資料庫" defer></script>
+<script>
+window.addEventListener('load',function(){
+  (function shrink(n){
+    var host=document.querySelector('[data-oth-report]');
+    if(!host||!host.shadowRoot){if(n<20)setTimeout(function(){shrink(n+1)},300);return}
+    var s=document.createElement('style');
+    s.textContent='.fab{left:14px!important;right:auto!important;bottom:14px!important;width:34px!important;height:34px!important;min-width:0!important;padding:0!important;gap:0!important;justify-content:center!important;border-radius:50%!important;overflow:hidden!important;font-size:0!important;white-space:nowrap!important;opacity:.75}.fab svg{width:16px!important;height:16px!important;flex:none;margin:0!important}@media (hover:hover){.fab:hover{width:auto!important;padding:0 14px!important;gap:6px!important;font-size:13px!important;border-radius:99px!important;opacity:1}}';
+    host.shadowRoot.appendChild(s);
+  })(0);
+});
+</script>
+</body>
+</html>

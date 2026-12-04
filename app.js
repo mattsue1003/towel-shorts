@@ -195,7 +195,7 @@
     current = i;
     $('m-box').className = 'modal-box ' + (v.short ? 'short' : 'long');
     $('m-frame').innerHTML = '<iframe title="' + esc(v.clean) + '" src="https://www.youtube.com/embed/' + v.id +
-      '?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+      '?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; compute-pressure" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
     $('m-title').textContent = v.clean;
     $('m-note').textContent = v.note;
     $('m-channel').textContent = v.channel;

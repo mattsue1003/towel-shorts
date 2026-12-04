@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 70 640 720" role="img" aria-label="拉開成弧線的條紋毛巾、一疊摺好的毛巾與一捲毛巾">
+  <defs>
+    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f3faf5"/><stop offset="1" stop-color="#cfe3d6"/>
+    </linearGradient>
+    <linearGradient id="bl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fd9a3"/><stop offset=".55" stop-color="#2e9e5d"/><stop offset="1" stop-color="#1a7f47"/>
+    </linearGradient>
+    <linearGradient id="am" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3f3a8"/><stop offset=".55" stop-color="#b5dc5e"/><stop offset="1" stop-color="#8fbd3a"/>
+    </linearGradient>
+    <radialGradient id="roll" cx="36%" cy="28%" r="82%">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f3faf5"/><stop offset="1" stop-color="#c6dccd"/>
+    </radialGradient>
+    <radialGradient id="ball" cx="34%" cy="26%" r="85%">
+      <stop offset="0" stop-color="#eef8c8"/><stop offset=".55" stop-color="#bfe070"/><stop offset="1" stop-color="#8fbd3a"/>
+    </radialGradient>
+    <radialGradient id="ball2" cx="34%" cy="26%" r="85%">
+      <stop offset="0" stop-color="#a4e6bf"/><stop offset=".5" stop-color="#3fb370"/><stop offset="1" stop-color="#1c8249"/>
+    </radialGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dy="16"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".2"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- 後方圓球 -->
+  <circle cx="150" cy="330" r="92" fill="url(#ball)" filter="url(#sh)"/>
+
+  <!-- 拉開成弧線的毛巾：同一條路徑疊不同粗細，做出沿著布邊的條紋 -->
+  <g fill="none" stroke-linecap="round" filter="url(#sh)">
+    <path id="arc" d="M96 520 C 96 170, 544 170, 544 520" stroke="#fff" stroke-width="104"/>
+    <path d="M96 520 C 96 170, 544 170, 544 520" stroke="#2e9e5d" stroke-width="78" stroke-linecap="butt"/>
+    <path d="M96 520 C 96 170, 544 170, 544 520" stroke="#fff" stroke-width="62" stroke-linecap="butt"/>
+    <path d="M96 520 C 96 170, 544 170, 544 520" stroke="#b5dc5e" stroke-width="18" stroke-linecap="butt"/>
+    <path d="M96 520 C 96 170, 544 170, 544 520" stroke="#fff" stroke-opacity=".0" stroke-width="104"/>
+  </g>
+
+  <!-- 一疊摺好的毛巾 -->
+  <g filter="url(#sh)">
+    <rect x="150" y="574" width="360" height="92" rx="40" fill="url(#w)"/>
+    <rect x="150" y="606" width="360" height="12" fill="#2e9e5d"/><rect x="150" y="626" width="360" height="6" fill="#b5dc5e"/>
+    <path d="M456 574 a40 46 0 0 1 0 92" fill="none" stroke="#b9d6c4" stroke-width="5" stroke-linecap="round"/>
+    <path d="M440 590 a26 30 0 0 1 0 60" fill="none" stroke="#b9d6c4" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="176" y="496" width="320" height="86" rx="38" fill="url(#bl)"/>
+    <rect x="176" y="528" width="320" height="10" fill="#fff" fill-opacity=".9"/>
+    <path d="M444 496 a38 43 0 0 1 0 86" fill="none" stroke="#146237" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+    <path d="M430 512 a24 27 0 0 1 0 54" fill="none" stroke="#146237" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="204" y="424" width="270" height="80" rx="36" fill="url(#w)"/>
+    <rect x="204" y="452" width="270" height="10" fill="#b5dc5e"/><rect x="204" y="470" width="270" height="5" fill="#2e9e5d"/>
+    <path d="M424 424 a36 40 0 0 1 0 80" fill="none" stroke="#b9d6c4" stroke-width="5" stroke-linecap="round"/>
+    <path d="M412 440 a22 24 0 0 1 0 48" fill="none" stroke="#b9d6c4" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- 一捲毛巾（看得到捲起來的螺旋） -->
+  <g filter="url(#sh)">
+    <rect x="262" y="318" width="170" height="112" rx="56" fill="url(#w)"/>
+    <rect x="300" y="318" width="14" height="112" fill="#2e9e5d"/><rect x="324" y="318" width="7" height="112" fill="#b5dc5e"/>
+    <circle cx="390" cy="374" r="58" fill="url(#roll)"/>
+    <path d="M390 374 m0 -6 a6 6 0 1 1 -6 6 a14 14 0 1 0 14 -14 a23 23 0 1 0 23 23 a33 33 0 1 0 -33 33 a43 43 0 1 1 43 -43"
+          fill="none" stroke="#9cc4ab" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- 前方小球與星芒 -->
+  <circle cx="548" cy="612" r="46" fill="url(#ball2)" filter="url(#sh)"/>
+  <circle cx="102" cy="628" r="30" fill="url(#ball)" filter="url(#sh)"/>
+  <path d="M560 250 l9 30 30 9 -30 9 -9 30 -9 -30 -30 -9 30 -9z" fill="#fff"/>
+  <path d="M84 196 l6 20 20 6 -20 6 -6 20 -6 -20 -20 -6 20 -6z" fill="#1b1b1d"/>
+  <path d="M500 120 l5 16 16 5 -16 5 -5 16 -5 -16 -16 -5 16 -5z" fill="#fff"/>
+</svg>
